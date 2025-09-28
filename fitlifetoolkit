@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy at Work Toolkit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .stretch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stretch-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .stretch-card h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+        
+        .timer-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .timer-box h3 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .snack-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .snack-item {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .snack-item strong {
+            color: #2e7d32;
+        }
+        
+        .playlist-section {
+            background: #f3e5f5;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .playlist-link {
+            display: inline-block;
+            background: #9c27b0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 5px;
+        }
+        
+        .planner-template {
+            background: #fff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .time-block {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .time-block input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+        }
+        
+        .tracker-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .tracker-table th, .tracker-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .tracker-table th {
+            background: #667eea;
+            color: white;
+        }
+        
+        .breathwork-card {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .breathwork-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .journal-prompt {
+            background: #fef3e2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .audio-card {
+            background: #e1f5fe;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .setup-tip {
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #689f38;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .header {
+                background: #667eea !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Energy at Work Toolkit</h1>
+            <p>Your Complete Guide to Stay Energized & Productive</p>
+        </div>
+        
+        <div class="content">
+            <!-- 1. Desk Stretch Guide -->
+            <div class="section">
+                <h2>1. Desk Stretch Guide - 5 मिनिटांत Office Desk वर</h2>
+                <p>Stiffness कमी करण्यासाठी हे simple stretches करा:</p>
+                
+                <div class="stretch-grid">
+                    <div class="stretch-card">
+                        <h3>🔄 Neck Rolls</h3>
+                        <p><strong>Duration:</strong> 30 seconds</p>
+                        <p>हळूवार मान clockwise आणि anti-clockwise फिरवा. प्रत्येक दिशेला 5 वेळा.</p>
+                    </div>
+                    
+                    <div class="stretch-card">
+                        <h3>🙆 Shoulder Shrugs</h3>
+                        <p><strong>Duration:</strong> 45 seconds</p>
+                        <p>खांदे कानापर्यंत वर करा, 3 सेकंद hold करा, आणि relax करा. 10 वेळा repeat करा.</p>
+                    </div>
+                    
+                    <div class="stretch-card">
+                        <h3>🤲 Wrist Circles</h3>
+                        <p><strong>Duration:</strong> 30 seconds</p>
+                        <p>दोन्ही हात सरळ करून मनगट गोल फिरवा. Typing strain कमी होईल.</p>
+                    </div>
+                    
+                    <div class="stretch-card">
+                        <h3>🔄 Spinal Twist</h3>
+                        <p><strong>Duration:</strong> 1 minute</p>
+                        <p>खुर्चीवर बसून उजवीकडे वळा, 15 सेकंद hold करा. डावीकडे repeat करा.</p>
+                    </div>
+                    
+                    <div class="stretch-card">
+                        <h3>🦵 Ankle Pumps</h3>
+                        <p><strong>Duration:</strong> 45 seconds</p>
+                        <p>पाय सरळ करून toes वर-खाली करा. Blood circulation सुधारेल.</p>
+                    </div>
+                    
+                    <div class="stretch-card">
+                        <h3>👁️ Eye Palming</h3>
+                        <p><strong>Duration:</strong> 1 minute</p>
+                        <p>हाताच्या तळव्यांनी डोळे झाका, deep breath घ्या. Screen strain कमी होईल.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2. 20-20-20 Rule Timer -->
+            <div class="section">
+                <h2>2. 20-20-20 Rule Timer Template</h2>
+                <div class="timer-box">
+                    <h3>👁️ 20-20-20 RULE</h3>
+                    <p style="font-size: 1.2em;">Every 20 minutes → Look 20 feet away → For 20 seconds</p>
+                    <p style="margin-top: 20px;">⏰ Set reminders at:</p>
+                    <p>9:20 | 9:40 | 10:00 | 10:20 | 10:40 | 11:00...</p>
+                </div>
+                <p style="margin-top: 15px;"><strong>Pro Tip:</strong> Phone मध्ये "20-20-20 Eye Break" नावाने recurring alarm set करा!</p>
+            </div>
+            
+            <!-- 3. Snack Smart Sheet -->
+            <div class="section">
+                <h2>3. Snack Smart Sheet - Energy Boosting (No Sugar Crash!)</h2>
+                <div class="snack-list">
+                    <div class="snack-item">
+                        <strong>🥜 Mixed Nuts</strong>
+                        <p>बदाम, काजू, अक्रोड - Instant energy + brain boost</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🍎 Apple + Peanut Butter</strong>
+                        <p>Perfect combo of fiber & protein</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🥚 Boiled Eggs</strong>
+                        <p>High protein, sustained energy</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🫐 Greek Yogurt + Berries</strong>
+                        <p>Probiotics + antioxidants</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🥒 Cucumber + Hummus</strong>
+                        <p>Hydrating & filling</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🌰 Roasted Chana</strong>
+                        <p>भुना चणा - Desi superfood!</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🍌 Banana + Almond Butter</strong>
+                        <p>Quick energy + healthy fats</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🥤 Green Tea + Dark Chocolate</strong>
+                        <p>Antioxidants + mood boost (70% cacao)</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🥕 Carrot Sticks + Guacamole</strong>
+                        <p>Vitamin A + healthy fats</p>
+                    </div>
+                    
+                    <div class="snack-item">
+                        <strong>🌾 Oats Energy Balls</strong>
+                        <p>Homemade: oats + dates + nuts</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. Focus Music Playlist -->
+            <div class="section">
+                <h2>4. Focus Music Playlist - Scientifically Proven</h2>
+                <div class="playlist-section">
+                    <h3>🎵 Curated Focus Tracks</h3>
+                    <p><strong>Binaural Beats (40Hz):</strong> Improves focus & memory</p>
+                    <a href="#" class="playlist-link">Spotify: Deep Focus</a>
+                    <a href="#" class="playlist-link">YouTube: Study Alpha Waves</a>
+                    
+                    <p style="margin-top: 20px;"><strong>Nature Sounds:</strong> Reduces stress</p>
+                    <a href="#" class="playlist-link">Rain Sounds (8 hours)</a>
+                    <a href="#" class="playlist-link">Ocean Waves Focus</a>
+                    
+                    <p style="margin-top: 20px;"><strong>Lo-Fi Hip Hop:</strong> Sustained concentration</p>
+                    <a href="#" class="playlist-link">Lo-Fi Study Beats</a>
+                    <a href="#" class="playlist-link">Chill Work Music</a>
+                </div>
+            </div>
+            
+            <!-- 5. Deep Work Blocks Planner -->
+            <div class="section">
+                <h2>5. Deep Work Blocks Planner</h2>
+                <div class="planner-template">
+                    <h3>📅 Today's Focus Sessions (60-90 min blocks)</h3>
+                    
+                    <div class="time-block">
+                        <input type="checkbox">
+                        <div>
+                            <strong>Block 1: 9:00 - 10:30 AM</strong>
+                            <p>Task: _________________________</p>
+                        </div>
+                    </div>
+                    
+                    <div class="time-block">
+                        <input type="checkbox">
+                        <div>
+                            <strong>Block 2: 11:00 - 12:30 PM</strong>
+                            <p>Task: _________________________</p>
+                        </div>
+                    </div>
+                    
+                    <div class="time-block">
+                        <input type="checkbox">
+                        <div>
+                            <strong>Block 3: 2:00 - 3:30 PM</strong>
+                            <p>Task: _________________________</p>
+                        </div>
+                    </div>
+                    
+                    <div class="time-block">
+                        <input type="checkbox">
+                        <div>
+                            <strong>Block 4: 4:00 - 5:30 PM</strong>
+                            <p>Task: _________________________</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 6. Hydration & Movement Tracker -->
+            <div class="section">
+                <h2>6. Hydration & Movement Tracker</h2>
+                <table class="tracker-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>💧 Water (250ml)</th>
+                            <th>🚶 5-Min Break</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>9:00 AM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>10:00 AM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>11:00 AM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>12:00 PM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>1:00 PM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>2:00 PM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>3:00 PM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>4:00 PM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                        <tr>
+                            <td>5:00 PM</td>
+                            <td>☐</td>
+                            <td>☐</td>
+                            <td>_________</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Daily Goal:</strong> 8 glasses पाणी + 8 movement breaks</p>
+            </div>
+            
+            <!-- 7. Breathwork Cheatsheet -->
+            <div class="section">
+                <h2>7. Breathwork Cheatsheet - Instant Stress Release</h2>
+                
+                <div class="breathwork-card">
+                    <h3>🫁 Box Breathing (4-4-4-4)</h3>
+                    <p>Perfect for: Meetings, presentations, deadlines</p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Inhale 4 counts</li>
+                        <li>Hold 4 counts</li>
+                        <li>Exhale 4 counts</li>
+                        <li>Hold 4 counts</li>
+                    </ol>
+                    <p style="margin-top: 10px;">Repeat 4-5 times</p>
+                </div>
+                
+                <div class="breathwork-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <h3>🌊 4-7-8 Breathing (Relaxation)</h3>
+                    <p>Perfect for: Anxiety, anger, overwhelm</p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Inhale through nose - 4 counts</li>
+                        <li>Hold breath - 7 counts</li>
+                        <li>Exhale through mouth - 8 counts</li>
+                    </ol>
+                    <p style="margin-top: 10px;">3 cycles maximum</p>
+                </div>
+                
+                <div class="breathwork-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    <h3>⚡ Power Breathing (Energy Boost)</h3>
+                    <p>Perfect for: 3 PM slump, morning start</p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>20 quick breaths (in-out through nose)</li>
+                        <li>Deep inhale & hold 15 seconds</li>
+                        <li>Slow exhale</li>
+                    </ol>
+                    <p style="margin-top: 10px;">Instant energy surge!</p>
+                </div>
+            </div>
+            
+            <!-- 8. Productivity Journal Prompts -->
+            <div class="section">
+                <h2>8. Productivity Journal Prompts</h2>
+                
+                <div class="journal-prompt">
+                    <h3>🌅 Morning Start (2 mins)</h3>
+                    <p><strong>Today's #1 Priority:</strong> _________________________</p>
+                    <p><strong>I will feel successful if:</strong> _________________________</p>
+                    <p><strong>Energy level (1-10):</strong> _____</p>
+                    <p><strong>One thing I'm grateful for:</strong> _________________________</p>
+                </div>
+                
+                <div class="journal-prompt" style="background: #e8f5e9; border-left-color: #4caf50;">
+                    <h3>☕ Lunch Check-in (1 min)</h3>
+                    <p><strong>Morning wins:</strong> _________________________</p>
+                    <p><strong>Energy now (1-10):</strong> _____</p>
+                    <p><strong>Afternoon focus:</strong> _________________________</p>
+                </div>
+                
+                <div class="journal-prompt" style="background: #f3e5f5; border-left-color: #9c27b0;">
+                    <h3>🌙 Day End Review (3 mins)</h3>
+                    <p><strong>Today's biggest achievement:</strong> _________________________</p>
+                    <p><strong>Tomorrow's #1 task:</strong> _________________________</p>
+                    <p><strong>What gave me energy:</strong> _________________________</p>
+                    <p><strong>What drained me:</strong> _________________________</p>
+                    <p><strong>One improvement for tomorrow:</strong> _________________________</p>
+                </div>
+            </div>
+            
+            <!-- 9. Energy Reset Mini-Audios -->
+            <div class="section">
+                <h2>9. Energy Reset Mini-Audios Guide</h2>
+                
+                <div class="audio-card">
+                    <h3>🔊 2-Minute Power Reset</h3>
+                    <p><strong>Script for self-recording:</strong></p>
+                    <p style="font-style: italic; margin-top: 10px;">
+                        "Close your eyes... Take 3 deep breaths... 
+                        Release all tension from shoulders... 
+                        Imagine golden energy filling your body... 
+                        You are focused, capable, energized... 
+                        Count 3-2-1... Open your eyes, refreshed!"
+                    </p>
+                </div>
+                
+                <div class="audio-card" style="background: #fff3e0;">
+                    <h3>☕ Coffee Break Meditation (3 mins)</h3>
+                    <p><strong>Quick recharge technique:</strong></p>
+                    <ol style="text-align: left; margin-left: 20px; margin-top: 10px;">
+                        <li>Sit comfortably, feet flat</li>
+                        <li>Focus on coffee/tea aroma</li>
+                        <li>5 mindful sips</li>
+                        <li>Gratitude for this break</li>
+                        <li>Set intention for next work block</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- 10. Work-from-Home Setup Hacks -->
+            <div class="section">
+                <h2>10. Work-from-Home Setup Hacks</h2>
+                
+                <div class="setup-tip">
+                    <h3>💻 Screen Position</h3>
+                    <p>✓ Top of screen at eye level</p>
+                    <p>✓ Arm's length distance (50-70 cm)</p>
+                    <p>✓ 20° downward tilt</p>
+                </div>
+                
+                <div class="setup-tip">
+                    <h3>🪑 Chair Setup</h3>
+                    <p>✓ Feet flat on floor</p>
+                    <p>✓ Knees at 90°</p>
+                    <p>✓ Lower back supported</p>
+                    <p>✓ Armrests supporting elbows at 90°</p>
+                </div>
+                
+                <div class="setup-tip">
+                    <h3>⌨️ Keyboard & Mouse</h3>
+                    <p>✓ Keyboard directly in front</p>
+                    <p>✓ Mouse at same height</p>
+                    <p>✓ Wrists straight, not bent</p>
+                    <p>✓ Consider wrist pad</p>
+                </div>
+                
+                <div class="setup-tip">
+                    <h3>💡 Lighting Tips</h3>
+                    <p>✓ Natural light from side (not behind screen)</p>
+                    <p>✓ Desk lamp for evening</p>
+                    <p>✓ Reduce screen brightness to match room</p>
+                    <p>✓ Use blue light filter after 6 PM</p>
+                </div>
+                
+                <div class="setup-tip" style="background: #fce4ec; border-left-color: #c2185b;">
+                    <h3>🏠 Quick Hacks</h3>
+                    <p>• Books under laptop for height</p>
+                    <p>• Rolled towel for back support</p>
+                    <p>• Box as footrest if needed</p>
+                    <p>• Phone timer for break reminders</p>
+                    <p>• Water bottle always visible</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🚀 Stay Energized, Stay Productive!</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Print this toolkit and keep it at your desk</p>
+        </div>
+    </div>
+    
+    <script>
+        // Add print functionality
+        window.onload = function() {
+            // Auto-generate print button
+            const printBtn = document.createElement('button');
+            printBtn.innerHTML = '🖨️ Print/Save as PDF';
+            printBtn.style.cssText = 'position: fixed; bottom: 20px; right: 20px; background: #667eea; color: white; padding: 15px 25px; border: none; border-radius: 50px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 1000;';
+            printBtn.onclick = () => window.print();
+            document.body.appendChild(printBtn);
+        };
+    </script>
+</body>
+</html>
